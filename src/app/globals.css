@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/*
+  Libres Pet Shop — catálogo web
+  Misma paleta que el sistema de inventario (pieza gráfica de la marca):
+    azul marino  #022342 / #0A2D4F
+    naranja      #F26F14 (variante clara #F58231)
+    crema        #FDF8F2, durazno #FDE6D4
+  El logo siempre va sobre blanco.
+*/
+@theme {
+  --color-harina: #fdf8f2;
+  --color-papel: #ffffff;
+  --color-durazno: #fde6d4;
+  --color-durazno-suave: #fef1e6;
+  --color-bruma: #eadfd2;
+
+  --color-tinta: #0a2d4f;
+  --color-tinta-suave: #143f69;
+  --color-tinta-profunda: #022342;
+  --color-humo: #4f6378;
+
+  --color-etiqueta: #f26f14;
+  --color-etiqueta-fuerte: #f58231;
+  --color-etiqueta-oscura: #c2540a;
+
+  --color-pasto: #1b6f53;
+  --color-pasto-claro: #ddf0e8;
+  --color-ambar: #8a5a00;
+  --color-ambar-claro: #fdf0d2;
+  --color-frambuesa: #b8283f;
+  --color-frambuesa-claro: #fbe4e8;
+
+  /* WhatsApp: verde oscuro para que el texto blanco tenga buen contraste (4,6:1). */
+  --color-whatsapp: #128c4a;
+  --color-whatsapp-fuerte: #0e7a40;
+
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 0.875rem;
+
+  --animate-entrar: entrar 0.35s ease-out both;
+  --animate-latido: latido 0.45s ease-out;
+  --animate-subir: subir 0.3s ease-out both;
+  --animate-lateral: lateral 0.28s ease-out both;
+
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes latido {
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.22);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes lateral {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-harina);
+  scroll-behavior: smooth;
+  /* Alto del encabezado fijo: en el celular suma el buscador y las categorías. */
+  scroll-padding-top: 12.5rem;
+}
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 9rem;
+  }
+}
+
+body {
+  background: var(--color-harina);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tinta);
+  outline-offset: 2px;
+}
+.sobre-oscuro :focus-visible {
+  outline-color: var(--color-etiqueta);
+}
+
+/* Filas que se deslizan con el dedo sin mostrar la barra. */
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mientras hay un diálogo abierto no se desplaza la página de fondo. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgb(2 35 66 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
