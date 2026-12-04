@@ -16,9 +16,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Libres Pet Shop · Catálogo online",
     description: "Armá tu pedido y envialo por WhatsApp.",
-    images: ["/logo.png"],
+    images: [{ url: "/og-logo.png", width: 512, height: 512, alt: "Libres Pet Shop" }],
     locale: "es_AR",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Libres Pet Shop · Catálogo online",
+    description: "Armá tu pedido y envialo por WhatsApp.",
+    images: ["/og-logo.png"],
   },
 };
 

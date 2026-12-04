@@ -61,7 +61,7 @@ export function Banner({ ajustes, delivery }: { ajustes: AjustesPublicos; delive
             ) : null}
             <li className="flex items-center gap-2">
               <MessageCircle className="size-4 shrink-0 text-etiqueta-fuerte" aria-hidden />
-              Pedido por WhatsApp, sin registrarte
+              Pedido por WhatsApp
             </li>
             {ajustes.horarios ? (
               <li className="flex items-center gap-2">

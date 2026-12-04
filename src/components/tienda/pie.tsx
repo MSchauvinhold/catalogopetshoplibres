@@ -40,10 +40,7 @@ export function Pie({ ajustes }: { ajustes: AjustesPublicos }) {
               {ajustes.informacion}
             </p>
           ) : null}
-          <p>
-            Los precios y el stock se actualizan desde nuestro sistema. Todo pedido queda pendiente hasta que lo confirmemos por
-            WhatsApp. No se realizan cobros online.
-          </p>
+          <p>Todos los pedidos quedan sujetos a confirmación por WhatsApp.</p>
         </div>
       </div>
       <p className="border-t border-bruma py-4 text-center text-xs text-humo">
